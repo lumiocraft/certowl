@@ -1,0 +1,5 @@
+# One host per line. Bare names, host:port and full URLs all work.
+github.com
+nodejs.org
+https://www.python.org/downloads/
+internal.example.com:8443
