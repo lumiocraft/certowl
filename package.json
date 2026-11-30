@@ -11,7 +11,7 @@
   "keywords": ["tls", "ssl", "certificate", "expiry", "devops", "monitoring", "cli", "devtools"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/botyoiu852/lumio-ssl-expiry-check.git" },
-  "bugs": { "url": "https://github.com/botyoiu852/lumio-ssl-expiry-check/issues" },
-  "homepage": "https://github.com/botyoiu852/lumio-ssl-expiry-check#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-ssl-expiry-check.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-ssl-expiry-check/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-ssl-expiry-check#readme"
 }

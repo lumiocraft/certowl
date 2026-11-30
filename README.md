@@ -142,7 +142,7 @@ It is the "is anything about to expire or already broken" check, not a security 
 ## Development
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-ssl-expiry-check
+git clone https://github.com/lumiocraft/lumio-ssl-expiry-check
 cd ssl-expiry-check
 npm test
 ```
