@@ -23,4 +23,4 @@ jobs:
         with:
           node-version: 20
       - name: check a known-good public certificate
-        run: node bin/ssl-expiry-check.js github.com --no-color
+        run: node bin/certowl.js github.com --no-color
