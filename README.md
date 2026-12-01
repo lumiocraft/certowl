@@ -1,10 +1,10 @@
-# sundown
+# certowl
 
 Check the TLS certificates of every host you own in one command, before a browser or a customer finds out they expired.
 
 Point it at a list of hosts. It opens a TLS handshake to each one (no HTTP request, no page load), reads the certificate the server actually presents, and prints a table sorted worst-first:
 
-![sundown checking five real hosts: one expired, two with broken chains, two healthy](docs/terminal.png)
+![certowl checking five real hosts: one expired, two with broken chains, two healthy](docs/terminal.png)
 
 That run is real: `expired.badssl.com` is a genuine expired test certificate, `wrong.host.badssl.com` and `self-signed.badssl.com` present certificates browsers refuse, and the two healthy hosts are `nodejs.org` and `github.com`.
 
@@ -22,13 +22,13 @@ What it reports:
 ## Install
 
 ```sh
-npm install -g sundown
+npm install -g certowl
 ```
 
 Or run it without installing:
 
 ```sh
-npx sundown github.com nodejs.org
+npx certowl github.com nodejs.org
 ```
 
 Node 18 or newer. No dependencies.
@@ -36,10 +36,10 @@ Node 18 or newer. No dependencies.
 ## Usage
 
 ```sh
-sundown example.com
-sundown example.com:8443 internal.example.com
-sundown https://example.com/some/page
-sundown --file hosts.txt
+certowl example.com
+certowl example.com:8443 internal.example.com
+certowl https://example.com/some/page
+certowl --file hosts.txt
 ```
 
 Hosts can be bare names, `host:port`, or full URLs, and they can be mixed on one command line. Anything after the scheme is ignored, so a URL copied out of a browser just works. Lines starting with `#` in a host file are skipped.
@@ -70,7 +70,7 @@ Hosts can be bare names, `host:port`, or full URLs, and they can be mixed on one
 
 ```sh
 # every morning at 08:00, mail yourself only when something is wrong
-0 8 * * * sundown --file /etc/ssl-check/hosts.txt --quiet || \
+0 8 * * * certowl --file /etc/ssl-check/hosts.txt --quiet || \
   mail -s "TLS certificates need attention" you@example.com
 ```
 
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npx sundown --file hosts.txt --warn-days 14 --fail-days 7
+      - run: npx certowl --file hosts.txt --warn-days 14 --fail-days 7
 ```
 
 ## JSON output
@@ -142,8 +142,8 @@ It is the "is anything about to expire or already broken" check, not a security 
 ## Development
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-sundown
-cd sundown
+git clone https://github.com/lumiocraft/lumio-certowl
+cd certowl
 npm test
 ```
 

@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import tls from 'node:tls';
 
-const BIN = new URL('../bin/sundown.js', import.meta.url).pathname;
+const BIN = new URL('../bin/certowl.js', import.meta.url).pathname;
 
 // The TLS server lives in this process, so the CLI must run asynchronously:
 // spawnSync would block the event loop and the server could never accept.
@@ -99,6 +99,6 @@ test('usage errors exit 64', () => {
 test('--help prints usage and exits 0', () => {
   const result = spawnSync(process.execPath, [BIN, '--help'], { encoding: 'utf8' });
   assert.equal(result.status, 0);
-  assert.match(result.stdout, /sundown <host/);
+  assert.match(result.stdout, /certowl <host/);
   assert.match(result.stdout, /Exit codes/);
 });

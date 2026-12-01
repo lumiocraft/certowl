@@ -1,9 +1,9 @@
 {
-  "name": "sundown",
+  "name": "certowl",
   "version": "0.1.0",
   "description": "Check TLS certificate expiry and chain health for a list of hosts in one command: expiry countdown, expired certificates, missing intermediates, hostname mismatches, self-signed certificates.",
   "type": "module",
-  "bin": { "sundown": "bin/sundown.js" },
+  "bin": { "certowl": "bin/certowl.js" },
   "main": "src/probe.js",
   "files": ["bin", "src", "README.md", "LICENSE"],
   "scripts": { "test": "node --test test/parse.test.js test/classify.test.js test/cli.test.js" },
@@ -11,7 +11,7 @@
   "keywords": ["tls", "ssl", "certificate", "expiry", "devops", "monitoring", "cli", "devtools"],
   "license": "MIT",
   "author": "Lumio",
-  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-sundown.git" },
-  "bugs": { "url": "https://github.com/lumiocraft/lumio-sundown/issues" },
-  "homepage": "https://github.com/lumiocraft/lumio-sundown#readme"
+  "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/lumio-certowl.git" },
+  "bugs": { "url": "https://github.com/lumiocraft/lumio-certowl/issues" },
+  "homepage": "https://github.com/lumiocraft/lumio-certowl#readme"
 }

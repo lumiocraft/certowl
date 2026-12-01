@@ -5,11 +5,11 @@ import { probeAll } from '../src/probe.js';
 import { report, toJson, renderTable, renderSummary } from '../src/report.js';
 import { summarize } from '../src/classify.js';
 
-const HELP = `sundown - check TLS certificate expiry and chain health for many hosts at once
+const HELP = `certowl - check TLS certificate expiry and chain health for many hosts at once
 
 Usage
-  sundown <host...> [options]
-  sundown --file hosts.txt [options]
+  certowl <host...> [options]
+  certowl --file hosts.txt [options]
 
 Hosts can be bare (example.com), with a port (example.com:8443), or a full
 URL (https://example.com/path). Lines starting with # are ignored.
@@ -147,7 +147,7 @@ function numberOption(name, raw) {
 }
 
 function fail(message) {
-  process.stderr.write(`sundown: ${message}\n\n${HELP}`);
+  process.stderr.write(`certowl: ${message}\n\n${HELP}`);
   process.exit(64);
 }
 
