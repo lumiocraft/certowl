@@ -22,16 +22,16 @@ What it reports:
 ## Install
 
 ```sh
-npm install -g certowl
+npm install -g github:lumiocraft/certowl
 ```
 
 Or run it without installing:
 
 ```sh
-npx certowl github.com nodejs.org
+npx github:lumiocraft/certowl github.com nodejs.org
 ```
 
-Node 18 or newer. No dependencies.
+Node 18 or newer. No dependencies. Installed straight from GitHub; it is not published on the npm registry.
 
 ## Usage
 
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: npx certowl --file hosts.txt --warn-days 14 --fail-days 7
+      - run: npx github:lumiocraft/certowl --file hosts.txt --warn-days 14 --fail-days 7
 ```
 
 ## JSON output
