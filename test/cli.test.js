@@ -43,7 +43,7 @@ test('a self-signed local server is reported as critical and exits 2', async () 
   const server = await startServer(makeCert(dir));
   const port = server.address().port;
   try {
-    const result = await runCli([`localhost:${port}`, '--no-color']);
+    const result = await runCli([`127.0.0.1:${port}`, '--no-color']);
     assert.equal(result.status, 2);
     assert.match(result.stdout, /CRITICAL/);
     assert.match(result.stdout, /self-signed/);
@@ -59,11 +59,11 @@ test('--json returns one record per host with dates and status', async () => {
   const server = await startServer(makeCert(dir));
   const port = server.address().port;
   try {
-    const result = await runCli([`localhost:${port}`, '--json']);
+    const result = await runCli([`127.0.0.1:${port}`, '--json']);
     assert.equal(result.status, 2);
     const payload = JSON.parse(result.stdout);
     assert.equal(payload.hosts.length, 1);
-    assert.equal(payload.hosts[0].host, 'localhost');
+    assert.equal(payload.hosts[0].host, '127.0.0.1');
     assert.equal(payload.hosts[0].port, port);
     assert.equal(payload.hosts[0].status, 'critical');
     assert.match(payload.hosts[0].validTo, /^\d{4}-\d{2}-\d{2}T/);
