@@ -4,9 +4,21 @@ Check the TLS certificates of every host you own in one command, before a browse
 
 Point it at a list of hosts. It opens a TLS handshake to each one (no HTTP request, no page load), reads the certificate the server actually presents, and prints a table sorted worst-first:
 
-![certowl checking five real hosts: one expired, two with broken chains, two healthy](docs/terminal.png)
+**1. The problem: a list of hosts you own, and no idea which certificate is about to bite** (`hosts.txt`)
 
-That run is real: `expired.badssl.com` is a genuine expired test certificate, `wrong.host.badssl.com` and `self-signed.badssl.com` present certificates browsers refuse, and the two healthy hosts are `nodejs.org` and `github.com`.
+![hosts.txt with four hosts](docs/1-input.png)
+
+**2. Run it**
+
+![certowl checking four hosts: two healthy, one expired, one self-signed](docs/2-run.png)
+
+**3. Use the result in cron or CI** (`--quiet` prints only problems, exit code 2 means act now, `--json` for scripts)
+
+![certowl --quiet with exit code 2, and --json output](docs/3-result.png)
+
+The screenshots are rendered from real runs (expired.badssl.com and self-signed.badssl.com are public test hosts with genuinely bad certificates).
+
+`expired.badssl.com` is a genuine expired test certificate, `self-signed.badssl.com` presents a certificate browsers refuse, and the two healthy hosts are `nodejs.org` and `github.com`. Expiry days change daily, so your numbers will differ.
 
 ## Why
 
