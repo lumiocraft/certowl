@@ -10,7 +10,7 @@
   "engines": { "node": ">=18" },
   "keywords": ["tls", "ssl", "certificate", "expiry", "devops", "monitoring", "cli", "devtools"],
   "license": "MIT",
-  "author": "Lumio",
+  "author": "Lumiocraft",
   "repository": { "type": "git", "url": "git+https://github.com/lumiocraft/certowl.git" },
   "bugs": { "url": "https://github.com/lumiocraft/certowl/issues" },
   "homepage": "https://github.com/lumiocraft/certowl#readme"
