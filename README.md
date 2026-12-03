@@ -20,6 +20,22 @@ The screenshots are rendered from real runs (expired.badssl.com and self-signed.
 
 `expired.badssl.com` is a genuine expired test certificate, `self-signed.badssl.com` presents a certificate browsers refuse, and the two healthy hosts are `nodejs.org` and `github.com`. Expiry days change daily, so your numbers will differ.
 
+## Start here
+
+1. Install it, or run it with `npx` and skip the install:
+
+   ```sh
+   npm install -g github:lumiocraft/certowl
+   ```
+
+2. Point it at a host:
+
+   ```sh
+   certowl github.com
+   ```
+
+3. It prints the certificate, its expiry countdown and a verdict. Add more hosts, `host:port` pairs or a `--file` list as you need them; [Usage](#usage) has the flags.
+
 ## Why
 
 Certificate expiry is one of the few outages that is entirely predictable and still happens every year. The usual ways to catch it are a hosted monitor you have to pay for, or a shell loop around `openssl s_client` that nobody can read. This tool is the local, scriptable version: one command, a readable table, a machine-readable mode, and an exit code you can put in cron or CI.
