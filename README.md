@@ -16,9 +16,7 @@ Point it at a list of hosts. It opens a TLS handshake to each one (no HTTP reque
 
 ![certowl --quiet with exit code 2, and --json output](docs/3-result.png)
 
-The screenshots are rendered from real runs (expired.badssl.com and self-signed.badssl.com are public test hosts with genuinely bad certificates).
-
-`expired.badssl.com` is a genuine expired test certificate, `self-signed.badssl.com` presents a certificate browsers refuse, and the two healthy hosts are `nodejs.org` and `github.com`. Expiry days change daily, so your numbers will differ.
+The screenshots are rendered from real runs against public test hosts: `expired.badssl.com` has a genuinely expired certificate, `self-signed.badssl.com` presents one browsers refuse, and the two healthy hosts are `nodejs.org` and `github.com`. Expiry days change daily, so your numbers will differ.
 
 ## Start here
 
@@ -44,7 +42,7 @@ What it reports:
 
 - days until expiry, and the exact expiry date
 - certificates that already expired, and how long ago
-- chains a browser will reject: self-signed, missing intermediate, hostname mismatch, revoked
+- chains a browser will reject: self-signed, missing intermediate, hostname mismatch, and revoked where the handshake itself fails
 - hosts that do not answer at all (DNS failure, refused connection, timeout)
 
 ## Install
